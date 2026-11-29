@@ -70,7 +70,7 @@ Without bundled Git the script warns and continues launching; those capabilities
 To add them manually, quit the app first:
 
 - Download a suitable PortableGit from [Git for Windows Releases](https://github.com/git-for-windows/git/releases) and extract its contents into `runtime/git/`, making sure there is no extra nested directory. It provides Git/Bash tools on Windows, not a full Linux system.
-- Get the required Windows ZIP from the [Node.js download page](https://nodejs.org/en/download) (the project requires Node.js >=22.19.0) and put its files into `runtime/node/`, making sure `node.exe` sits directly in that directory. Pick the architecture matching the target machine.
+- Get the required Windows ZIP from the [Node.js download page](https://nodejs.org/en/download) (the project requires Node.js >=24.9.0) and put its files into `runtime/node/`, making sure `node.exe` sits directly in that directory. Pick the architecture matching the target machine.
 
 After a restart, check `git --version`, `node --version` and `npm --version` in the app terminal. With the portable Node, e.g. `npm i -g @anthropic-ai/claude-code` or `npm i -g @deepseek-ai/dsh` puts npm global packages into `data/npm-global/`; these extra engines may still need network access, authentication, other dependencies or their own data paths, and may need reconfiguration after switching machines.
 

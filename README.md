@@ -26,7 +26,7 @@
 
 ## Start in two commands
 
-Requires **Node.js 22.19.0 or later**. Run these commands from your project directory.
+Requires **Node.js 24.9.0 or later**. Run these commands from your project directory.
 
 ```bash
 npm install -g keel-agent@latest

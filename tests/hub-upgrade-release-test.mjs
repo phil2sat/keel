@@ -27,6 +27,8 @@ const option = (key) => {
 	return i < 0 ? undefined : args[i + 1];
 };
 const candidate = option("--candidate");
+// @deepseek-ai/dsh pulls ~340 packages (~400 MB); a cold npm install on Windows runners can exceed the 10 minute default.
+const installTimeout = 25 * 60_000;
 if (!candidate)
 	throw new Error(
 		"Usage: node tests/hub-upgrade-release-test.mjs --candidate FILE.tgz [--baseline pi-web-ui@VERSION] [--output DIR] [--background]",
@@ -162,6 +164,7 @@ if (args.includes("--background")) {
 					.textContent({ timeout: 1000 })
 					.then((text) => text || "")
 					.catch(() => "connection element unavailable"),
+			timeout: installTimeout,
 			onObservation: ({ job, connection }) => {
 				attempt.lastJob = job;
 				attempt.lastConnection = connection;
@@ -300,19 +303,22 @@ if (args.includes("--background")) {
 			[candidatePrefix, resolve(candidate)],
 			[baselinePrefix, option("--baseline") || "pi-web-ui@latest"],
 		])
-			await run([
-				npm,
-				"install",
-				"--prefix",
-				prefix,
-				"--ignore-scripts",
-				"--omit=dev",
-				"--omit=optional",
-				"--no-audit",
-				"--no-fund",
-				"--package-lock=false",
-				source,
-			]);
+			await run(
+				[
+					npm,
+					"install",
+					"--prefix",
+					prefix,
+					"--ignore-scripts",
+					"--omit=dev",
+					"--omit=optional",
+					"--no-audit",
+					"--no-fund",
+					"--package-lock=false",
+					source,
+				],
+				{ timeout: installTimeout },
+			);
 		const findPkgRoot = (prefix) => {
 			for (const name of ["keel-agent", "pi-web-ui", "keel"]) {
 				const dir = join(prefix, "node_modules", name);
@@ -374,7 +380,7 @@ if (args.includes("--background")) {
 		await checkpoint("Published baseline is running as a real service; account, device, Bot and group exist", {
 			version: baselineManifest.version,
 		});
-		await run([join(root, "bin/keel.mjs"), "hub", "update"]);
+		await run([join(root, "bin/keel.mjs"), "hub", "update"], { timeout: installTimeout });
 		const firstHealth = (await request("/health")).result;
 		assert.equal(firstHealth.version, candidateManifest.version);
 		assert.equal(typeof firstHealth.bootId, "string");

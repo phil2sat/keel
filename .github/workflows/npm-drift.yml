@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
 
       # 只读 registry，不需要 npm 登录态、不需要 npm ci：脚本只用 node 内置 fetch
       - name: Check npm registry has the repo version

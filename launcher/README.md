@@ -70,7 +70,7 @@ PiWebUI-Portable/
 需要手动补充时，退出应用后：
 
 - 从 [Git for Windows Releases](https://github.com/git-for-windows/git/releases) 下载合适的 PortableGit，解压内容到 `runtime/git/`，确保不是多套了一层目录。它提供 Windows 下的 Git/Bash 工具，不是完整 Linux 系统。
-- 从 [Node.js 下载页](https://nodejs.org/en/download) 获取符合要求的 Windows ZIP（项目要求 Node.js >=22.19.0），将包内文件放到 `runtime/node/`，确保 `node.exe` 直接在该目录中。选择与目标机器匹配的架构。
+- 从 [Node.js 下载页](https://nodejs.org/en/download) 获取符合要求的 Windows ZIP（项目要求 Node.js >=24.9.0），将包内文件放到 `runtime/node/`，确保 `node.exe` 直接在该目录中。选择与目标机器匹配的架构。
 
 重启后可在应用终端运行 `git --version`、`node --version`、`npm --version` 检查。使用便携 Node 时，例如 `npm i -g @anthropic-ai/claude-code` 或 `npm i -g @deepseek-ai/dsh` 会将 npm 全局包放到 `data/npm-global/`；这些额外引擎仍可能需要联网、认证、其他依赖或独立数据路径，换电脑后也可能需要重新配置。
 

@@ -236,7 +236,7 @@ async function installRelease(
 				"--package-lock=false",
 				source,
 			],
-			{ env, logPath },
+			{ env, logPath, timeout: 20 * 60_000 },
 		);
 		const rootPath = join(release, "node_modules", PACKAGE.name);
 		const pkg = JSON.parse(readFileSync(join(rootPath, "package.json"), "utf8"));

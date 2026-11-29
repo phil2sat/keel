@@ -22,8 +22,8 @@ const PORTABLE_GIT_URL =
 	"https://github.com/git-for-windows/git/releases/download/v2.53.0.windows.2/PortableGit-2.53.0.2-64-bit.7z.exe";
 const PORTABLE_GIT_FILE = "PortableGit-2.53.0.2-64-bit.7z.exe";
 
-const PORTABLE_NODE_URL = "https://nodejs.org/dist/v22.19.0/node-v22.19.0-win-x64.zip";
-const PORTABLE_NODE_FILE = "node-v22.19.0-win-x64.zip";
+const PORTABLE_NODE_URL = "https://nodejs.org/dist/v24.9.0/node-v24.9.0-win-x64.zip";
+const PORTABLE_NODE_FILE = "node-v24.9.0-win-x64.zip";
 
 function run(cmd) {
 	console.log(`[make-portable] 执行: ${cmd}`);
@@ -245,7 +245,7 @@ async function main() {
 			join(runtimeNodeDir, "README.txt"),
 			"请将解压后的 Node.js 二进制文件（node.exe, npm.cmd, npx.cmd 等）放置在本目录下。\n" +
 				"启动脚本与桌面主程序将自动检测并挂载该便携 Node 与 npm 环境，无需宿主机安装 Node/npm。\n" +
-				"下载地址: https://nodejs.org/dist/v22.19.0/node-v22.19.0-win-x64.zip\n",
+				"下载地址: https://nodejs.org/dist/v24.9.0/node-v24.9.0-win-x64.zip\n",
 			"utf8",
 		);
 	}
