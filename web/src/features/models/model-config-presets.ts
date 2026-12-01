@@ -225,6 +225,7 @@ export interface CustomThinkingPreset {
 	name: string;
 	thinkingFormat?: string;
 	customExtraBody?: string;
+	samplingParamsByThinkingLevel?: Record<string, Record<string, unknown>>;
 	map: UiThinkingLevelMap;
 }
 
@@ -268,6 +269,7 @@ export interface DraftModel {
 	thinkingLevelMap?: UiThinkingLevelMap;
 	compat?: Record<string, unknown>;
 	customExtraBody?: string;
+	samplingParamsByThinkingLevel?: Record<string, Record<string, unknown>> | null;
 	src?: string;
 }
 
@@ -321,6 +323,9 @@ export function toDraft(p: UiProviderConfig): Draft {
 			...(m.thinkingLevelMap ? { thinkingLevelMap: m.thinkingLevelMap } : {}),
 			...(m.compat ? { compat: m.compat } : {}),
 			...(m.customExtraBody ? { customExtraBody: m.customExtraBody } : {}),
+			...(m.samplingParamsByThinkingLevel
+				? { samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel }
+				: {}),
 		})),
 	};
 }

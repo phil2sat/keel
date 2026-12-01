@@ -786,6 +786,7 @@ export function ModelConfigModal({
 																				...(profile.customExtraBody !== undefined
 																					? { customExtraBody: profile.customExtraBody }
 																					: {}),
+																				samplingParamsByThinkingLevel: profile.samplingParamsByThinkingLevel ?? null,
 																			});
 																		}}
 																		title={t(profile.descKey)}
@@ -810,6 +811,7 @@ export function ModelConfigModal({
 																					thinkingLevelMap: preset.map,
 																					compat: Object.keys(currentCompat).length ? currentCompat : undefined,
 																					customExtraBody: preset.customExtraBody ?? "",
+																					samplingParamsByThinkingLevel: preset.samplingParamsByThinkingLevel ?? null,
 																				});
 																			}}
 																			title={t("modelConfigApplyPresetTitle", { name: preset.name })}

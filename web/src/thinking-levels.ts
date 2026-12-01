@@ -32,6 +32,8 @@ export interface ThinkingPresetProfile {
 	thinkingFormat?: string;
 	chatTemplateKwargs?: Record<string, unknown>;
 	customExtraBody?: string;
+	/** Extra request params sent only at a given thinking level, e.g. `{ off: { logit_bias: [[123, false]] } }`. */
+	samplingParamsByThinkingLevel?: Record<string, Record<string, unknown>>;
 	map: Partial<Record<ThinkingValue, string | null>>;
 }
 

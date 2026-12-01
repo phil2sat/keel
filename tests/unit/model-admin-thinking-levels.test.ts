@@ -211,4 +211,47 @@ describe("mergeProviderConfigEntry / 保存 / 下发往返", () => {
 			rmSync(agentDir, { recursive: true, force: true });
 		}
 	});
+	it("保存并保留 samplingParamsByThinkingLevel，null 则清除", async () => {
+		const agentDir = mkdtempSync(join(tmpdir(), "pi-web-ui-thinking-bylevel-"));
+		const configPath = join(agentDir, "models.json");
+		const notices: ServerMessage[] = [];
+		const readModel = () =>
+			(
+				JSON.parse(readFileSync(configPath, "utf8")) as {
+					providers: Record<string, { models: Record<string, any>[] }>;
+				}
+			).providers["my-custom-provider"].models[0];
+		try {
+			const service = new ModelAdminService(makeHost(agentDir, notices));
+			const base: UiProviderConfig = {
+				providerId: "my-custom-provider",
+				api: "openai-completions",
+				models: [
+					{
+						id: "inkling",
+						reasoning: true,
+						samplingParamsByThinkingLevel: { off: { logit_bias: [[200008, false]] } },
+					},
+				],
+			};
+			await service.saveModelConfig("my-custom-provider", base);
+			expect(readModel().samplingParamsByThinkingLevel).toEqual({ off: { logit_bias: [[200008, false]] } });
+
+			// Field absent in a later save (e.g. other client): stored value is kept.
+			await service.saveModelConfig("my-custom-provider", {
+				...base,
+				models: [{ id: "inkling", reasoning: true }],
+			});
+			expect(readModel().samplingParamsByThinkingLevel).toEqual({ off: { logit_bias: [[200008, false]] } });
+
+			// Explicit null (preset without the field): stored value is cleared.
+			await service.saveModelConfig("my-custom-provider", {
+				...base,
+				models: [{ id: "inkling", reasoning: true, samplingParamsByThinkingLevel: null }],
+			});
+			expect(readModel().samplingParamsByThinkingLevel).toBeUndefined();
+		} finally {
+			rmSync(agentDir, { recursive: true, force: true });
+		}
+	});
 });

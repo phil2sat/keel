@@ -133,6 +133,11 @@ export function mergeProviderConfigEntry(
 		if (thinkingLevelMap) merged.thinkingLevelMap = thinkingLevelMap;
 		if (model.compat && typeof model.compat === "object") merged.compat = model.compat;
 		if (model.samplingParams && typeof model.samplingParams === "object") merged.samplingParams = model.samplingParams;
+		if ("samplingParamsByThinkingLevel" in model) {
+			const byLevel = model.samplingParamsByThinkingLevel;
+			if (byLevel && typeof byLevel === "object" && !Array.isArray(byLevel)) merged.samplingParamsByThinkingLevel = byLevel;
+			else delete merged.samplingParamsByThinkingLevel;
+		}
 		if (typeof model.customExtraBody === "string") {
 			if (model.customExtraBody.trim()) {
 				merged.customExtraBody = model.customExtraBody.trim();
@@ -1698,6 +1703,11 @@ export class ModelAdminService {
 			...(thinkingLevelMap ? { thinkingLevelMap } : {}),
 			...(m.compat && typeof m.compat === "object" ? { compat: m.compat } : {}),
 			...(samplingParams && typeof samplingParams === "object" ? { samplingParams } : {}),
+			...(m.samplingParamsByThinkingLevel === null
+				? { samplingParamsByThinkingLevel: null }
+				: m.samplingParamsByThinkingLevel && typeof m.samplingParamsByThinkingLevel === "object"
+					? { samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel }
+					: {}),
 			...(m.customExtraBody?.trim() ? { customExtraBody: m.customExtraBody.trim() } : {}),
 			...(m.input?.length ? { input: m.input } : {}),
 			...(m.contextWindow ? { contextWindow: Number(m.contextWindow) } : {}),

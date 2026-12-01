@@ -173,6 +173,7 @@ export function useModelConfig({
 			name,
 			thinkingFormat: (m.compat?.thinkingFormat as string) || undefined,
 			customExtraBody: m.customExtraBody?.trim() || undefined,
+			samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel ?? undefined,
 			map: m.thinkingLevelMap ?? {},
 		};
 		const updated = [...userPresets, newPreset];
@@ -483,6 +484,9 @@ export function useModelConfig({
 				...(m.thinkingLevelMap ? { thinkingLevelMap: m.thinkingLevelMap } : {}),
 				...(m.compat ? { compat: m.compat } : {}),
 				...(m.customExtraBody?.trim() ? { customExtraBody: m.customExtraBody.trim() } : {}),
+				...(m.samplingParamsByThinkingLevel !== undefined
+					? { samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel }
+					: {}),
 			}));
 		const config: UiProviderConfig = {
 			providerId,

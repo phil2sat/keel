@@ -2363,6 +2363,8 @@ export interface UiModelConfigEntry {
 	thinkingLevelMap?: UiThinkingLevelMap;
 	compat?: Record<string, unknown>;
 	samplingParams?: Record<string, unknown>;
+	/** Extra request params per thinking level (off/minimal/low/...). `null` clears a stored value on save. */
+	samplingParamsByThinkingLevel?: Record<string, Record<string, unknown>> | null;
 	customExtraBody?: string;
 	api?: string;
 	baseUrl?: string;
