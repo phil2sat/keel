@@ -3752,6 +3752,8 @@
 		"thinkingPreset.geminiBudget.desc": "Gemini Flash Thinking budget control",
 		"thinkingPreset.gemma4ChatTemplate.name": "⚡ Gemma 4 chat-template effort",
 		"thinkingPreset.gemma4ChatTemplate.desc": "Sends enable_thinking, reasoning_effort, and preserve_thinking inside chat_template_kwargs",
+		"thinkingPreset.inkling2Mini.name": "⚡ Inkling 2 Mini chat-template",
+		"thinkingPreset.inkling2Mini.desc": "Maps all seven thinking levels to reasoning_effort inside chat_template_kwargs",
 		"thinkingPreset.fullOpen.name": "⚡ Fully open (all 7 levels)",
 		"thinkingPreset.fullOpen.desc": "Includes extra high and max; every level is selectable",
 		"thinkingPreset.fixedDeepseek.name": "⚡ Fixed deep reasoning (not adjustable)",

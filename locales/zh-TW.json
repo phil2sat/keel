@@ -3752,6 +3752,8 @@
 		"thinkingPreset.geminiBudget.desc": "Gemini Flash Thinking 預算控制",
 		"thinkingPreset.gemma4ChatTemplate.name": "⚡ Gemma 4 chat-template 推理強度",
 		"thinkingPreset.gemma4ChatTemplate.desc": "在 chat_template_kwargs 中傳送 enable_thinking、reasoning_effort 和 preserve_thinking",
+		"thinkingPreset.inkling2Mini.name": "⚡ Inkling 2 Mini chat-template",
+		"thinkingPreset.inkling2Mini.desc": "透過 chat_template_kwargs 將全部七個思考等級映射至 reasoning_effort",
 		"thinkingPreset.fullOpen.name": "⚡ 全開模式（全部 7 檔）",
 		"thinkingPreset.fullOpen.desc": "包含極高與最大，全量開放供自由選擇",
 		"thinkingPreset.fixedDeepseek.name": "⚡ 固定深度推理（不可調）",

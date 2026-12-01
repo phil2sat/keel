@@ -323,9 +323,7 @@ export function toDraft(p: UiProviderConfig): Draft {
 			...(m.thinkingLevelMap ? { thinkingLevelMap: m.thinkingLevelMap } : {}),
 			...(m.compat ? { compat: m.compat } : {}),
 			...(m.customExtraBody ? { customExtraBody: m.customExtraBody } : {}),
-			...(m.samplingParamsByThinkingLevel
-				? { samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel }
-				: {}),
+			...(m.samplingParamsByThinkingLevel ? { samplingParamsByThinkingLevel: m.samplingParamsByThinkingLevel } : {}),
 		})),
 	};
 }

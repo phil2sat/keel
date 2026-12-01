@@ -135,7 +135,8 @@ export function mergeProviderConfigEntry(
 		if (model.samplingParams && typeof model.samplingParams === "object") merged.samplingParams = model.samplingParams;
 		if ("samplingParamsByThinkingLevel" in model) {
 			const byLevel = model.samplingParamsByThinkingLevel;
-			if (byLevel && typeof byLevel === "object" && !Array.isArray(byLevel)) merged.samplingParamsByThinkingLevel = byLevel;
+			if (byLevel && typeof byLevel === "object" && !Array.isArray(byLevel))
+				merged.samplingParamsByThinkingLevel = byLevel;
 			else delete merged.samplingParamsByThinkingLevel;
 		}
 		if (typeof model.customExtraBody === "string") {

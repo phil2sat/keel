@@ -155,6 +155,31 @@ export const THINKING_PRESET_PROFILES: ThinkingPresetProfile[] = [
 		},
 	},
 	{
+		id: "inkling2-mini-chat-template",
+		nameKey: "thinkingPreset.inkling2Mini.name",
+		descKey: "thinkingPreset.inkling2Mini.desc",
+		type: "effort",
+		thinkingFormat: "chat-template",
+		chatTemplateKwargs: {
+			enable_thinking: { $var: "thinking.enabled", omitWhenOff: true },
+			reasoning_effort: { $var: "thinking.effort" },
+		},
+		// The template only reads reasoning_effort and has no hard off switch: effort 0 is just a hint.
+		// Banning the <|content_thinking|> token (id 200008) at "off" keeps the model from reasoning anyway.
+		samplingParamsByThinkingLevel: {
+			off: { logit_bias: [[200008, false]] },
+		},
+		map: {
+			off: "none",
+			minimal: "minimal",
+			low: "low",
+			medium: "medium",
+			high: "high",
+			xhigh: "xhigh",
+			max: "max",
+		},
+	},
+	{
 		id: "gemini-budget",
 		nameKey: "thinkingPreset.geminiBudget.name",
 		descKey: "thinkingPreset.geminiBudget.desc",
