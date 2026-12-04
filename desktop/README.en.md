@@ -78,7 +78,7 @@ Installed builds can check for, download and install updates from the app's upda
 
 ## Running from source and building
 
-The following commands all run from the repo root. Node.js **>=22.19.0**, npm, and a dependency install including devDependencies are required. Desktop scripts are defined in the root [package.json](../package.json); there is no separate `desktop/package.json`.
+The following commands all run from the repo root. Node.js **>=24.9.0**, npm, and a dependency install including devDependencies are required. Desktop scripts are defined in the root [package.json](../package.json); there is no separate `desktop/package.json`.
 
 ```bash
 npm ci

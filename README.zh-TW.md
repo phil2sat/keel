@@ -12,7 +12,7 @@ pi-web-ui 是面向 AI 程式開發代理的 Web 工作台，將對話、檔案�
 
 ## 快速開始
 
-npm、npx 和原始碼安裝需要 **Node.js ≥ 22.19.0** 與 npm。Windows 請先安裝 [Git for Windows](https://git-scm.com/downloads/win)，保留 Git Bash；Linux 請準備 Python 3、make 和 C++ 編譯工具鏈。
+npm、npx 和原始碼安裝需要 **Node.js ≥ 24.9.0** 與 npm。Windows 請先安裝 [Git for Windows](https://git-scm.com/downloads/win)，保留 Git Bash；Linux 請準備 Python 3、make 和 C++ 編譯工具鏈。
 
 ```bash
 npm install -g keel-agent@latest

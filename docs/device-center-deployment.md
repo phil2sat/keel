@@ -46,7 +46,7 @@ HTTP 仍适用于可信内网或临时验证，显式使用 `--https=off`；已�
 在**实际目标服务器**上检查，不要用本机环境推断远程环境：
 
 1. 操作系统、架构、当前账号、用户目录、磁盘空间及 sudo 能力。
-2. `node --version`、`npm --version`，Node.js 必须 **>= 22.19.0**。
+2. `node --version`、`npm --version`，Node.js 必须 **>= 24.9.0**。
 3. `command -v pi-web-ui`、`pi-web-ui hub --help`、已有 Hub 的 `status --json`，确认是否已安装。
 4. 目标端口是否占用，以及是否存在 Nginx、Caddy 或已有网站。
 5. 软件源、npm registry、证书服务（仅 HTTPS）是否可达。

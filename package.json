@@ -69,7 +69,7 @@
 		"image": "https://raw.githubusercontent.com/xing-shuyin/keel/main/assets/chat-prompts.jpeg"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=24.9.0"
 	},
 	"scripts": {
 		"postinstall": "node bin/postinstall.mjs",
@@ -147,6 +147,7 @@
 	},
 	"dependencies": {
 		"@deepseek-ai/cordis": "~4.1.0",
+		"@deepseek-ai/dsh": "^0.2.2-rc.5",
 		"@deepseek-ai/dsh-sdk-jsonrpc-server": "^0.2.2-rc.5",
 		"@deepseek-ai/dsh-sdk-protocol": "^0.2.2-rc.5",
 		"@earendil-works/pi-mcp": "^1.4.0",
@@ -158,9 +159,10 @@
 		"node-pty": "^1.1.0",
 		"ssh2": "^1.17.0",
 		"tar": "^8.0.2",
-		"undici": "^8.9.0",
+		"undici": "^8.14.0",
 		"ws": "^8.21.3",
-		"yauzl": "^3.4.0"
+		"yauzl": "^3.4.0",
+		"zod": "^4.6.7"
 	},
 	"optionalDependencies": {
 		"@crosscopy/clipboard": "0.3.6",
@@ -233,6 +235,14 @@
 		"micromark-util-types": "^2.0.2",
 		"remark-parse": "^11.0.0",
 		"unified": "^11.0.5"
+	},
+	"overrides": {
+		"zod": "$zod",
+		"@modelcontextprotocol/client": "2.4.0",
+		"fflate": "0.8.3",
+		"undici": "$undici",
+		"minimatch": "11.0.9",
+		"katex": "$katex"
 	},
 	"allowScripts": {
 		"node-pty@1.1.0": true

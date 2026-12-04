@@ -59,7 +59,7 @@ describe("keel · 包骨架", () => {
 		expect(pkg.name).toBe("@earendil-works/keel");
 		expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
 		expect(pkg.type).toBe("module");
-		expect(pkg.engines).toEqual({ node: ">=22.19.0" });
+		expect(pkg.engines).toEqual({ node: ">=24.9.0" });
 	});
 
 	it("包入口是 src/index.ts，且 exports 指向它", () => {

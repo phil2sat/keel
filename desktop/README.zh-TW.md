@@ -78,7 +78,7 @@ open -a /Applications/keel.app
 
 ## 從原始碼執行與構建
 
-以下命令均在倉庫根目錄執行。需要 Node.js **>=22.19.0**、npm，以及包含 devDependencies 的依賴安裝。桌面 scripts 定義在根 [package.json](../package.json)，沒有獨立的 `desktop/package.json`。
+以下命令均在倉庫根目錄執行。需要 Node.js **>=24.9.0**、npm，以及包含 devDependencies 的依賴安裝。桌面 scripts 定義在根 [package.json](../package.json)，沒有獨立的 `desktop/package.json`。
 
 ```bash
 npm ci

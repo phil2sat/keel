@@ -63,7 +63,10 @@ describe("scheduled canvas executor", () => {
 			const scheduled = await store.upsert(task());
 			store.start();
 			await vi.advanceTimersByTimeAsync(60001);
-			await flushDisk(() => !store.list().find((entry) => entry.id === scheduled.id)?.running);
+			await flushDisk(() => {
+				const entry = store.list().find((item) => item.id === scheduled.id);
+				return Boolean(entry?.lastRun) && !entry?.running;
+			});
 			const result = store.list().find((entry) => entry.id === scheduled.id);
 			expect(result?.lastRun).toMatchObject({ ok: true, graphId: "flow" });
 			expect(result?.lastRun?.runId).toBeTruthy();

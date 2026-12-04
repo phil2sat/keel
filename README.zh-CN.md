@@ -26,7 +26,7 @@
 
 ## 两条命令开始
 
-需要 **Node.js 22.19.0 或更高版本**。在你的项目目录中运行：
+需要 **Node.js 24.9.0 或更高版本**。在你的项目目录中运行：
 
 ```bash
 npm install -g keel-agent@latest

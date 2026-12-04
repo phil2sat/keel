@@ -241,7 +241,7 @@ node tests/hub-upgrade-release-test.mjs --candidate /absolute/path/pi-web-ui-VER
 
 ### 发布门禁
 
-`.github/workflows/hub-upgrade.yml` 先构建一次候选 tarball，再将同一文件交给 Windows、Linux、macOS × Node 22/24 的六组真实服务验收。基线默认为 npm 当前 `latest`，可通过手动触发指定具体版本。Linux 会准备 systemd 用户会话。报告和截图作为工作流产物上传。
+`.github/workflows/hub-upgrade.yml` 先构建一次候选 tarball，再将同一文件交给 Windows、Linux、macOS × Node 24 的三组真实服务验收。基线默认为 npm 当前 `latest`，可通过手动触发指定具体版本。Linux 会准备 systemd 用户会话。报告和截图作为工作流产物上传。
 
 发布应等待相关单测、类型检查和六组验收通过，核对 `result.json` 中的 tarball SHA-256，然后发布**同一份已测试文件**：
 
